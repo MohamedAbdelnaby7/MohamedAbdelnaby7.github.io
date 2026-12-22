@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Abdelnaby | Robotics PhD, WPI</title>
+<meta name="description" content="Mohamed Abdelnaby, Robotics PhD candidate at WPI. Path planning and coordination for robot teams with limited communication.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d232b; --ink2: #4a5561; --muted: #6f7a86;
+    --line: #e4e1da; --accent: #0f5e73; --accent-soft: #e3eff2; --chip: #f1efe9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161b; --surface: #181d23; --ink: #e8ebee; --ink2: #b9c1ca; --muted: #8b96a2;
+      --line: #2a313a; --accent: #6cc3d8; --accent-soft: #1c2e35; --chip: #20262d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 980px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  nav .name { font-weight: 700; color: var(--ink); margin-right: auto; }
+  nav a.l { color: var(--ink2); font-size: 15px; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+  header.hero { padding: 72px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+  .hero .role { font-size: 20px; color: var(--ink2); margin: 0 0 18px; }
+  .hero p { max-width: 620px; color: var(--ink2); margin: 0 0 22px; }
+  .avatar { width: 168px; height: 168px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; font: 700 52px Georgia, serif; color: var(--accent); overflow: hidden; border: 1px solid var(--line); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 15px; color: var(--ink); }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  section { padding: 40px 0 8px; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, serif; font-size: 28px; margin: 0 0 20px; }
+  h3 { font-size: 18px; margin: 0 0 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card p { margin: 6px 0 0; color: var(--ink2); font-size: 15.5px; }
+  .tag { display: inline-block; font-size: 12.5px; padding: 2px 9px; border-radius: 999px; background: var(--chip); color: var(--muted); margin: 8px 6px 0 0; }
+  .status { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; white-space: nowrap; }
+  ol.pubs { padding-left: 22px; margin: 0; }
+  ol.pubs li { margin-bottom: 14px; }
+  ol.pubs .t { font-weight: 600; }
+  ol.pubs .a, ol.pubs .v { color: var(--ink2); font-size: 15.5px; }
+  .me { font-weight: 700; color: var(--ink); }
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; margin-bottom: 22px; }
+  .item .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .item .sub { color: var(--ink2); font-size: 15.5px; grid-column: 1 / -1; margin-top: -2px; }
+  .item ul { grid-column: 1 / -1; margin: 6px 0 0; padding-left: 20px; color: var(--ink2); font-size: 15.5px; }
+  .item li { margin-bottom: 4px; }
+  ul.awards { list-style: none; padding: 0; margin: 0; }
+  ul.awards li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  ul.awards .y { color: var(--muted); font-size: 15px; }
+  ul.awards .d { color: var(--ink2); font-size: 15.5px; }
+  .media .card h3 { font-size: 17px; }
+  .media .kind { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+  .media .card p + p { margin-top: 10px; font-weight: 600; }
+  .also { color: var(--ink2); font-size: 15.5px; margin: 16px 0 0; }
+  .tl-head { margin: 28px 0 8px; }
+  ul.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  ul.timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 9px 0 9px 18px; position: relative; }
+  ul.timeline li::before { content: ""; position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  ul.timeline .y { color: var(--muted); font-size: 15px; }
+  ul.timeline .d { color: var(--ink2); font-size: 15.5px; }
+  footer { max-width: 980px; margin: 0 auto; padding: 24px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 700px) {
+    header.hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .avatar { width: 120px; height: 120px; font-size: 38px; order: -1; }
+    .hero h1 { font-size: 36px; }
+    .item { grid-template-columns: 1fr; }
+    ul.awards li, ul.timeline li { grid-template-columns: 1fr; gap: 2px; }
+    nav .in { flex-wrap: nowrap; overflow-x: auto; gap: 16px; }
+    nav .name { display: none; }
+    nav a.l { white-space: nowrap; }
+  }
+  body { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="name" href="#top">Mohamed Abdelnaby</a>
+  <a class="l" href="#research">Research</a>
+  <a class="l" href="#publications">Publications</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#awards">Awards</a>
+  <a class="l" href="#media">Media</a>
+  <a class="l" href="#projects">Projects</a>
+</div></nav>
+
+<main id="top">
+<header class="hero">
+  <div>
+    <h1>Mohamed Abdelnaby</h1>
+    <p class="role">Robotics PhD candidate, Automata Lab, Worcester Polytechnic Institute</p>
+    <p>I work on path planning and coordination for robot teams that can only talk now and then. My research combines optimization, Bayesian filtering and learned world models so that robots keep acting as a team through communication blackouts. I also work on formal methods for safe autonomy and on geometric deep learning for multi-robot control.</p>
+    <div class="links">
+      <a class="btn" href="mailto:mabdelnaby@wpi.edu">Email</a>
+      <a class="btn" href="https://linkedin.com/in/mohamed-abdelnaby7">LinkedIn</a>
+      <a class="btn" href="https://github.com/MohamedAbdelnaby7">GitHub</a>
+      <!-- <a class="btn" href="Mohamed_Abdelnaby_CV.pdf">CV (PDF)</a> -->
+    </div>
+  </div>
+  <!-- To add a photo, put photo.jpg next to this file and replace MA with <img src="photo.jpg" alt="Mohamed Abdelnaby"> -->
+  <div class="avatar" aria-hidden="true">MA</div>
+</header>
+
+<section id="research">
+  <h2>Research</h2>
+  <div class="grid">
+    <div class="card"><h3>Learned multi-robot world models</h3>
+      <p>A decentralized search stack in which each robot runs a recurrent world model, plans its path with information-gain MPC and predicts its teammates' moves during blackouts. A learned belief-fusion network makes teams 4 to 15% faster than the best analytical merge, holds with five-robot teams and blackouts five times longer than in training, and works with 64-bit messages.</p>
+      <span class="tag">PyTorch</span><span class="tag">MPC</span><span class="tag">ONR funded</span></div>
+    <div class="card"><h3>When to coordinate</h3>
+      <p>Entropy-gated belief fusion that synchronizes robots only once the search has narrowed. Over 103,680 trials it improves belief quality by 58.9% over arithmetic-mean fusion and 37.4% over visit-weighted fusion, and cuts belief transmissions by over 97% on a 100×100 grid.</p>
+      <span class="tag">Bayesian filtering</span><span class="tag">Multi-agent search</span></div>
+    <div class="card"><h3>Analytical belief merging</h3>
+      <p>Exact closed-form KL-divergence merges that replace numerical solvers, run in O(N|S|) and remove solver artifacts, plus a visit-weighted merge that suppresses false "ghost" targets.</p>
+      <span class="tag">Optimization</span><span class="tag">Target tracking</span></div>
+    <div class="card"><h3>Decentralized ergodic exploration</h3>
+      <p>A decentralized multi-robot ergodic planner with conflict resolution through inverted-priority dynamic obstacles and a fair control-barrier-function safety filter, and an MPPI planner for non-convex, moving obstacles.</p>
+      <span class="tag">CBF</span><span class="tag">MPPI</span></div>
+    <div class="card"><h3>Frame-invariant multi-robot control</h3>
+      <p>Complex-valued graph neural networks whose distributed policies do not depend on each robot's local frame, for teams without GPS or compass.</p>
+      <span class="tag">GNN</span><span class="tag">Imitation learning</span></div>
+    <div class="card"><h3>Safe autonomy with formal methods</h3>
+      <p>A correct-by-construction mission planner that combines Signal Temporal Logic with SMT solvers and runs faster than a MILP formulation, and SMT-based verification of collision-avoidance neural networks.</p>
+      <span class="tag">STL</span><span class="tag">SMT (Z3)</span></div>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li><span class="t">Robust Multi-Agent Target Tracking in Intermittent Communication Environments via Analytical Belief Merging</span><br>
+      <span class="a"><span class="me">M. Abdelnaby</span>, S. Honor, K. Leahy</span><br>
+      <span class="v">IEEE Conference on Decision and Control (CDC), 2026</span><span class="status">Accepted</span></li>
+    <li><span class="t">Complex-Valued GNNs for Distributed Basis-Invariant Control of Planar Systems</span><br>
+      <span class="a">S. Honor, <span class="me">M. Abdelnaby</span>, K. Leahy</span><br>
+      <span class="v">IEEE Conference on Decision and Control (CDC), 2026</span><span class="status">Accepted</span>
+      <a href="https://arxiv.org/abs/2604.02615">arXiv</a></li>
+    <li><span class="t">Entropy-Gated Belief Coordination for Decentralized Multi-Agent Search Under Intermittent Communication</span><br>
+      <span class="a"><span class="me">M. Abdelnaby</span>, K. Leahy</span><br>
+      <span class="v">American Control Conference (ACC), 2027</span><span class="status">Under review</span></li>
+    <li><span class="t">Decentralized Multi-Agent Ergodic Exploration with Obstacle Avoidance</span><br>
+      <span class="a">A. G. Ahmad, <span class="me">M. Abdelnaby</span></span><br>
+      <span class="v">IEEE/RSJ IROS 2027</span><span class="status">In preparation</span></li>
+    <li><span class="t">Learned Belief Fusion for Multi-Robot Search Under Intermittent Communication</span><br>
+      <span class="a"><span class="me">M. Abdelnaby</span>, K. Leahy</span><br>
+      <span class="v">IJCAI 2027</span><span class="status">In preparation</span></li>
+  </ol>
+</section>
+
+<section id="experience">
+  <h2>Education and experience</h2>
+  <div class="item"><h3>PhD, Robotics Engineering, Worcester Polytechnic Institute</h3><span class="when">2025 to 2028 (expected)</span>
+    <span class="sub">Automata Lab, advisor Prof. Kevin Leahy. Graduate research assistant on ONR-funded multi-robot search.</span></div>
+  <div class="item"><h3>MSc, Systems Engineering, Boston University</h3><span class="when">Jan 2024</span>
+    <span class="sub">Operations research and machine learning. Graduate research assistant in the Robotics Lab with Prof. Calin Belta.</span>
+    <ul><li>Deep reinforcement learning with CNN-based vision for real-time 6-DOF robot-arm manipulation, 99.5% success on object pickup.</li>
+      <li>Grasping trained by imitation learning from demonstrations collected through ROS pipelines.</li></ul></div>
+  <div class="item"><h3>BSc, Computer and Systems Engineering, Mansoura University</h3><span class="when">Jul 2022</span>
+    <span class="sub">Eight times on the Dean's honor list.</span></div>
+  <div class="item"><h3>Summer research intern, Samara University, Russia</h3><span class="when">Aug to Sep 2021</span>
+    <ul><li>Space Research Fellowship. Led eleven students in proposing a CubeSat for high-resolution solar imaging, with its orbit and communication system validated in MATLAB.</li></ul></div>
+  <div class="item"><h3>Intern, Siemens Smart Infrastructure, Cairo</h3><span class="when">Jul to Aug 2021</span>
+    <ul><li>Integrated IoT devices into building management systems for smart buildings.</li></ul></div>
+  <div class="item"><h3>Embedded systems intern, IMT School, Cairo</h3><span class="when">Jul to Oct 2020</span>
+    <ul><li>ARM Cortex-M4 peripheral drivers for a commercial in-house SDK.</li></ul></div>
+  <div class="item"><h3>Founder, PropertyDMasters, Boston</h3><span class="when">2024 to present</span>
+    <ul><li>A free homeowner-data collection tool that saves small companies $20k to $30k per month in data-recording costs.</li></ul></div>
+</section>
+
+<section id="awards">
+  <h2>Awards and honors</h2>
+  <ul class="awards">
+    <li><span class="y">Aug 2026</span><span class="d"><b>1st Place, Revolute Boston Physical AI Hackathon.</b> Team lead of SafeServe, a robot-arm cooking system that recovers from missing ingredients, misplaced items, scene changes and steps done out of order. I trained the arm's skills by imitation learning and helped configure its Signal Temporal Logic task checks.</span></li>
+    <li><span class="y">Jan 2022</span><span class="d"><b>National Leader nominee, Youth Leadership Foundation,</b> Ministry of Higher Education, Egypt. One of 61 selected from over 18,000 students.</span></li>
+    <li><span class="y">Aug 2021</span><span class="d"><b>Space Research Fellowship,</b> Ministry of Higher Education and Egyptian Space Agency. One of ten selected from 4,500 applicants.</span></li>
+    <li><span class="y">Jul 2020</span><span class="d"><b>1st Place, InnovEgypt,</b> TIEC, Ministry of Communications, for an app promoting physical activity.</span></li>
+    <li><span class="y">May 2020</span><span class="d"><b>Trophy for Social Impact,</b> Mansoura University.</span></li>
+    <li><span class="y">Oct 2019</span><span class="d"><b>Best Presentation, Maker Faire Egypt,</b> among hundreds of presenters.</span></li>
+    <li><span class="y">2019 to 2020</span><span class="d"><b>2nd Place for Innovation, National Creativity Festival,</b> Ministry of Youth and Sports, for the smart chess board, and 1st Place in the National Science Day fighting-robot competition.</span></li>
+    <li><span class="y">May 2019</span><span class="d"><b>1st Place, Mansoura University Sumo Robot Competition,</b> of 14 teams.</span></li>
+  </ul>
+</section>
+
+<section id="media" class="media">
+  <h2>In the media</h2>
+  <div class="grid">
+    <div class="card"><div class="kind">National TV</div><h3>MeSAT TV interview</h3>
+      <p>Interview after my selection for the Space Research Fellowship in Russia, 2021.</p><p><a href="https://www.facebook.com/story.php?story_fbid=4298323310261058&id=100002502936456" target="_blank" rel="noopener">Watch the interview</a></p></div>
+    <div class="card"><div class="kind">Newspaper</div><h3>El Watan</h3>
+      <p>Article on the Space Research Fellowship, 2021.</p><p><a href="https://m.elwatannews.com/news/details/5701603" target="_blank" rel="noopener">Read the article</a></p></div>
+    <div class="card"><div class="kind">Ministry of Higher Education</div><h3>Meeting the Minister</h3>
+      <p>The fellows met the Minister of Higher Education and Scientific Research before travelling to Samara University, Aug 2021.</p><p><a href="https://www.facebook.com/story.php?story_fbid=386201896195984&id=100044185308658" target="_blank" rel="noopener">Ministry post</a></p></div>
+  </div>
+  <p class="also">Also interviewed by Youm7 (print and TV news), Tanta Radio and ElDelta News Channel 6.</p>
+
+  <h3 class="tl-head">Timeline</h3>
+  <ul class="timeline">
+    <li><span class="y">Jul 2022</span><span class="d"><b>Graduation project, TEMA.</b> Child protection and storyteller robot, Mansoura University. <a href="https://www.facebook.com/mohamed.abdel.naby.44535/posts/pfbid08RrR3CAyJjzZrngJuHoYktMqAU7GXJW1mQrCAgyS2aiXMGPcESuqyF7pZSA7PxhMl" target="_blank" rel="noopener">Post</a></span></li>
+    <li><span class="y">Aug 2021</span><span class="d"><b>Space Research Fellowship, Samara University.</b> Applied in December 2020, selected as one of ten from 4,500 applicants and trained in Russia in August and September 2021. <a href="https://www.facebook.com/story.php?story_fbid=4298323310261058&id=100002502936456" target="_blank" rel="noopener">MeSAT TV</a> · <a href="https://m.elwatannews.com/news/details/5701603" target="_blank" rel="noopener">El Watan</a> · <a href="https://www.facebook.com/story.php?story_fbid=386201896195984&id=100044185308658" target="_blank" rel="noopener">Ministry</a> · <a href="https://www.facebook.com/134398359962316/posts/4288944827840961/" target="_blank" rel="noopener">Mansoura University</a> · <a href="https://www.facebook.com/2297331050529661/posts/2958512634411496/" target="_blank" rel="noopener">University vice president</a> · <a href="https://www.facebook.com/story.php?story_fbid=4362799843813404&id=100002502936456" target="_blank" rel="noopener">On choosing the team</a></span></li>
+    <li><span class="y">Oct 2020</span><span class="d"><b>Award from IMT School.</b> <a href="https://www.facebook.com/photo.php?fbid=3462916753801722&id=100002502936456&set=a.102275583199206" target="_blank" rel="noopener">Photo</a></span></li>
+    <li><span class="y">Jul 2020</span><span class="d"><b>1st Place, InnovEgypt</b> (TIEC, Ministry of Communications). <a href="https://www.facebook.com/story.php?story_fbid=3202910296469037&id=100002502936456" target="_blank" rel="noopener">Post</a></span></li>
+    <li><span class="y">Feb 2020</span><span class="d"><b>2nd Place, National Creativity Festival (Ebdaa)</b> for the smart chess board. Results made official in May 2020. <a href="https://www.facebook.com/story.php?story_fbid=2927891020637634&id=100002502936456" target="_blank" rel="noopener">Post</a></span></li>
+    <li><span class="y">Sep 2019</span><span class="d"><b>CNC machine project</b> with the Momentum team. <a href="https://www.facebook.com/reel/506731110109125" target="_blank" rel="noopener">Video</a></span></li>
+    <li><span class="y">May 2019</span><span class="d"><b>1st Place, Mansoura University Sumo Robot Competition.</b> <a href="https://www.facebook.com/story.php?story_fbid=2451720301727962&id=100006700489195" target="_blank" rel="noopener">Post</a></span></li>
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Selected projects</h2>
+  <div class="grid">
+    <div class="card"><h3>SafeServe robot cook</h3><p>Hackathon-winning robot-arm cooking system that stays correct when components are missing, items are misplaced or steps arrive out of order.</p><span class="tag">Imitation learning</span><span class="tag">STL</span><span class="tag">Jetson</span></div>
+    <div class="card"><h3>TEMA, child protection robot</h3><p>Raspberry Pi storyteller robot that reads a child's emotional state from facial expressions, adapts its stories and reports to parents through an app. BSc capstone.</p><span class="tag">Computer vision</span></div>
+    <div class="card"><h3>Smart teaching chess board</h3><p>Arduino board with reed switches and LCDs that shows beginners the legal moves. National Creativity Festival award and YLF venture finals.</p><span class="tag">Embedded</span></div>
+    <div class="card"><h3>Generative design assistant</h3><p>Text-to-image design assistant with an explainer that turns cross-attention maps into readable explanations.</p><span class="tag">Stable Diffusion</span></div>
+    <div class="card"><h3>NASDAQ forecasting</h3><p>Ensemble of ARIMA with custom RLS and kernel-RLS online learners that beat classical and deep-learning baselines on unseen data.</p><span class="tag">Online learning</span></div>
+  </div>
+</section>
+
+<section id="leadership">
+  <h2>Leadership, teaching and talks</h2>
+  <div class="item"><h3>Co-founder and team leader, Momentum robotics group</h3><span class="when">2018 to 2020</span>
+    <span class="sub">Led 67 students across six committees and tripled fundraising year over year.</span></div>
+  <div class="item"><h3>Project manager, DvCircles</h3><span class="when">2022</span>
+    <span class="sub">Organized the first tech summit in Egypt's Delta region and secured in-kind sponsorships worth about $40k.</span></div>
+  <div class="item"><h3>Instructor, programming and embedded systems</h3><span class="when">2019</span>
+    <span class="sub">Taught 60+ university students and assisted in an electronics course.</span></div>
+  <div class="item"><h3>Talks</h3><span class="when">2019 to 2021</span>
+    <span class="sub">A sun-imaging nanosatellite (Samara University), smart chess for novices (Creativity Festival), building robots yourself (Maker Faire Egypt) and student projects (FORUM, Mansoura University).</span></div>
+  <div class="item"><h3>Peer review</h3><span class="when">2025 to 2026</span>
+    <span class="sub">Papers on multi-agent POMDP communication and multi-robot coverage path planning.</span></div>
+</section>
+</main>
+
+<footer>© 2027 Mohamed Abdelnaby. Worcester Polytechnic Institute, Worcester, MA.</footer>
+
+</body>
+</html>
