@@ -8,13 +8,13 @@
 <meta name="description" content="Mohamed Abdelnaby, Robotics PhD candidate at WPI. Path planning and coordination for robot teams with limited communication.">
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --ink: #1d232b; --ink2: #4a5561; --muted: #6f7a86;
-    --line: #e4e1da; --accent: #0f5e73; --accent-soft: #e3eff2; --chip: #f1efe9;
+    --bg: #f5f3ee; --band: #ebe8e0; --surface: #ffffff; --ink: #14213d; --ink2: #3f4a5e; --muted: #6b7486;
+    --line: #d9d4c8; --accent: #1f4e8c; --gold: #b7862b; --accent-soft: #e2e9f3; --chip: #efece4;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #12161b; --surface: #181d23; --ink: #e8ebee; --ink2: #b9c1ca; --muted: #8b96a2;
-      --line: #2a313a; --accent: #6cc3d8; --accent-soft: #1c2e35; --chip: #20262d;
+      --bg: #0b1628; --band: #101e35; --surface: #15253f; --ink: #edf1f7; --ink2: #bcc6d6; --muted: #8794aa;
+      --line: #243656; --accent: #7fb2f0; --gold: #e3b25a; --accent-soft: #1b3155; --chip: #1c2c47;
     }
   }
   * { box-sizing: border-box; }
@@ -36,7 +36,12 @@
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; font-size: 15px; color: var(--ink); }
   .btn:hover { border-color: var(--accent); text-decoration: none; }
-  section { padding: 40px 0 8px; border-top: 1px solid var(--line); }
+  section { padding: 56px 0 40px; position: relative; }
+  section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+  section::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100vw; height: 1px; background: var(--line); }
+  section h2 { position: relative; padding-bottom: 12px; }
+  section h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 2px; background: var(--gold); }
+  section:nth-of-type(even) .card, section:nth-of-type(even) .paper { background: var(--surface); }
   h2 { font-family: Georgia, serif; font-size: 28px; margin: 0 0 20px; }
   h3 { font-size: 18px; margin: 0 0 4px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
